@@ -265,7 +265,7 @@ Object.assign(WORLD.maps.overworld.rooms, {
     ],
     doors: [
       { id: 'ow_des_d2_door', x: 10, y: 4, dir: 'S', kind: 'sealed',
-        opens: { switches: ['ow_des_d2_eye'] } },
+        opens: { switches: ['ow_des_d2_eye'], persist: true } },
     ],
     signs: [{ id: 'sign_d2_entrance', x: 7, y: 5 }],
     enemies: [

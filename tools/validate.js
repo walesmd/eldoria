@@ -22,7 +22,8 @@
  *   6.  enemies/bosses/minibosses exist in ENEMY_TYPES/BOSSES; npc ids have
  *       DIALOGUE entries; sign ids have DIALOGUE.signs entries.
  *   7.  doors: `opens` references resolve in the SAME room; sealed doors
- *       have `opens` or are opened by an onClear.
+ *       have `opens` or are opened by an onClear; sealed doors must PERSIST
+ *       (opens.persist:true or an onClear) so they cannot re-seal and soft-lock.
  *   8.  per-dungeon key economy: smallKey chests >= locked doors (and a
  *       bossKey chest for every boss door).
  *   9.  overworld reachability flood-fill from the START room, treating
@@ -891,6 +892,17 @@ runCheck('check 7 (doors)', () => {
           } else {
             err(loc, "sealed door '" + d.id + "' has no `opens` and no onClear opens it — it can never open");
           }
+        }
+        // A sealed door re-seals from the NEIGHBOR side once the player walks
+        // through it, unless its open state PERSISTS. The engine persists a
+        // sealed door only via opens.persist:true (updateDoors) or an onClear
+        // that opens it (checkRoomClear always persists). Without persistence,
+        // checkEdgeTransition re-blocks the crossing from the far room — if that
+        // room is a dead-end branch the player is soft-locked. (This is exactly
+        // the Sandstone Ruins torch door and the Dark Citadel torch/ice doors.)
+        const persists = !!(d.opens && d.opens.persist === true) || openedByOnClearHere || openedByOnClearAnywhere;
+        if (!persists) {
+          err(loc, "sealed door '" + d.id + "' never persists (add opens.persist:true) — it re-seals from the neighbor side after the player passes through and can soft-lock");
         }
       } else if (d.opens) {
         warn(loc, "door '" + d.id + "' is '" + d.kind + "' but has an `opens` condition (only sealed doors use opens)");

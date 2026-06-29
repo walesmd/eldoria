@@ -216,7 +216,7 @@ WORLD.maps.citadel = {
       ],
       doors: [
         { id: 'cit_seal_torch', x: 10, y: 0, dir: 'N', kind: 'sealed',
-          opens: { torches: ['cit_t1', 'cit_t2'] } },
+          opens: { torches: ['cit_t1', 'cit_t2'], persist: true } },
       ],
       torches: [
         { id: 'cit_t1', x: 6, y: 2, lit: false },
@@ -257,7 +257,7 @@ WORLD.maps.citadel = {
       ],
       doors: [
         { id: 'cit_seal_plates', x: 10, y: 0, dir: 'N', kind: 'sealed',
-          opens: { plates: ['cit_p1', 'cit_p2'] } },
+          opens: { plates: ['cit_p1', 'cit_p2'], persist: true } },
       ],
       plates: [
         { id: 'cit_p1', x: 8, y: 4 },
@@ -297,7 +297,7 @@ WORLD.maps.citadel = {
       ],
       doors: [
         { id: 'cit_seal_ice', x: 10, y: 0, dir: 'N', kind: 'sealed',
-          opens: { switches: ['cit_sw_crystal'] } },
+          opens: { switches: ['cit_sw_crystal'], persist: true } },
       ],
       switches: [
         { id: 'cit_sw_crystal', x: 4, y: 1, kind: 'crystal' },
@@ -389,7 +389,7 @@ WORLD.maps.citadel = {
       ],
       doors: [
         { id: 'cit_seal_eyes', x: 19, y: 6, dir: 'E', kind: 'sealed',
-          opens: { switches: ['cit_eye1', 'cit_eye2'] } },
+          opens: { switches: ['cit_eye1', 'cit_eye2'], persist: true } },
       ],
       switches: [
         { id: 'cit_eye1', x: 4, y: 4, kind: 'eye' },
