@@ -90,7 +90,7 @@ WORLD.maps.dungeon2 = {
       ],
       doors: [{
         id: 'd2_door_torch', x: 10, y: 0, dir: 'N', kind: 'sealed',
-        opens: { torches: ['d2_torch_a', 'd2_torch_b'] },
+        opens: { torches: ['d2_torch_a', 'd2_torch_b'], persist: true },
       }],
       torches: [
         { id: 'd2_torch_a', x: 8, y: 3, lit: false },

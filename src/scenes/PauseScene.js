@@ -40,6 +40,13 @@ window.PauseScene = class PauseScene extends Phaser.Scene {
     this.add.image(200, 138, ART.tex('gem', 0));
     this.txt(208, 134, String(GS.gems), '#bfefff', 8);
 
+    // "Return to entrance" safety net — only inside a dungeon/shrine/cave,
+    // where mapEntry points at this map's entrance room. Frees a player wedged
+    // by a re-sealed door without making them die.
+    const game = this.scene.get('Game');
+    const inSubMap = game.mapId !== 'overworld' && game.mapEntry && game.mapEntry.map === game.mapId;
+    if (inSubMap) this.txt(160, 150, 'R: return to entrance (if stuck)', '#ffd24a', 8, true);
+
     this.txt(160, 162, '< > equip  S save  Q save+quit', '#8888aa', 8, true);
     this.txt(160, 174, 'ESC or ENTER: back to adventure', '#8888aa', 8, true);
     this.saveNote = this.txt(160, 188, '', '#9affb0', 8, true);
@@ -59,6 +66,14 @@ window.PauseScene = class PauseScene extends Phaser.Scene {
       this.scene.start('Title');
       this.scene.stop();
     });
+    if (inSubMap) {
+      this.input.keyboard.on('keydown-R', () => {
+        AUDIO.sfx('menuSelect');
+        this.scene.resume('Game');
+        game.returnToEntrance();
+        this.scene.stop();
+      });
+    }
     const close = () => this.close();
     this.input.keyboard.on('keydown-ESC', close);
     this.input.keyboard.on('keydown-ENTER', close);

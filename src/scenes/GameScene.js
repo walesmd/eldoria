@@ -1269,6 +1269,16 @@ window.GameScene = class GameScene extends Phaser.Scene {
     return Object.assign({}, CONFIG.START);
   }
 
+  // Pause-menu safety net: warp back to this map's entrance room (where the
+  // player arrived). Frees anyone wedged in a room whose exits have re-sealed,
+  // without forcing a death. No-op in the overworld (there is no entrance).
+  returnToEntrance() {
+    if (this.transitioning || this.mapId === 'overworld') return;
+    const e = this.dungeonEntry();
+    this.sfx('stairs');
+    this.transitionTo(e.map, e.room, e.x, e.y, true);
+  }
+
   // ============================== per-frame ==============================
   update(t, dtRaw) {
     if (!GS || !this.room) return;
