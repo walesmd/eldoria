@@ -90,5 +90,13 @@
 <script src="src/scenes/GameOverScene.js"></script>
 <script src="src/scenes/VictoryScene.js"></script>
 <script src="src/main.js"></script>
+
+<!-- "Back to michaelwales.com" pill from the MW design system. Loaded from
+     michaelwales.com (same origin in production, where this game is served under
+     /eldoria/) rather than vendored: it's a decorative, non-core navigation
+     affordance. It degrades gracefully — if the script can't load (e.g. offline),
+     the <mw-return> element simply doesn't upgrade and the game is unaffected. -->
+<script src="https://michaelwales.com/return-chip.js" defer></script>
+<mw-return></mw-return>
 </body>
 </html>
